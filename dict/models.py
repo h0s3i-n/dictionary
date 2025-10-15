@@ -38,6 +38,15 @@ class Meta:
     verbose_name = 'لغت'
     verbose_name_plural = 'لغات'
 
+
 # class WordMeaning(models.Model):
 #     word = models.ForeignKey(Word, on_delete=models.CASCADE)
 #     meaning = models.ForeignKey(Meaning, on_delete=models.CASCADE)
+
+
+class Post(models.Model):
+    title = models.CharField(max_length=100, verbose_name='نام مقاله')
+    description = models.TextField(verbose_name='توضیحات')
+    created_at = models.DateField(verbose_name='تاریخ ساخت')
+    image = models.ImageField(upload_to='posts/image/', verbose_name='تصویر')
+    is_active = models.BooleanField(default=False,verbose_name='فعال/غیر فعال')
